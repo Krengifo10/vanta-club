@@ -1822,7 +1822,7 @@ const liveBeat=()=>{const L=live,n=L.el?L.el.currentTime:L.t;L.bts=L.count+Math.
 let spDur=0,spSeen=0,spArtist='';
 const fmt=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const nowInfo=()=>{if(live.on&&live.el)return {t:live.name,a:'Your music',bpm:live.bpm||0,pos:live.el.currentTime,dur:live.el.duration||0};
- if(typeof stream!=='undefined'&&stream.on)return {t:stream.name||(stream.kind==='soundcloud'?'SoundCloud':'Spotify'),a:stream.artist||(stream.kind==='soundcloud'?'SoundCloud':'Spotify'),bpm:stream.bpm,pos:sPos(),dur:stream.dur||0};
+ if(typeof stream!=='undefined'&&stream.on)return {t:stream.name||'VANTA MIAMI',a:stream.artist||'',bpm:stream.bpm,pos:sPos(),dur:stream.dur||0};
  if(spOn&&spTitle)return {t:spTitle,a:spArtist||'Spotify',bpm:tap.bpm||0,pos:(performance.now()-spSeen)/1000,dur:spDur,approx:true};
  if(mus.on&&mus.tr&&A)return {t:mus.tr.name,a:mus.tr.style,bpm:mus.tr.bpm,pos:A.currentTime-mus.t0,dur:SBARS*4*60/mus.tr.bpm};
  return null};
@@ -1838,14 +1838,15 @@ const drawDeck=(bts,beat)=>{scx.setTransform(2,0,0,2,0,0);const n=nowInfo(),W_=2
  scT.needsUpdate=true};
 
 // LED wall behind the DJ: the song's title hits word by word on the beat, hype words flash on drops, a spectrum dances along the bottom
+const cleanT=t=>String(t||'').replace(/\s*[\(\[][^\)\]]*[\)\]]/g,'').replace(/\s+-\s+.*$/,'').trim().toUpperCase().slice(0,40);
 const fit=(g,txt,max,w)=>{g.font=`800 ${max}px Syne,sans-serif`;const m=(g.measureText(txt)||{}).width||txt.length*max*.6;if(m>w)g.font=`800 ${Math.floor(max*w/m)}px Syne,sans-serif`};
 const HYPE=['MIAMI','SOLD OUT','VANTA','HANDS UP','JUMP','LOUDER','ONE MORE TIME','LET\'S GO'];
 const drawLED=(t,bts,beat,E,sec)=>{const n=nowInfo(),W_=512,H_=192,g=lx;g.textAlign='center';g.textBaseline='middle';
- const words=((n&&n.t)||'VANTA MIAMI').toUpperCase().split(/\s+/).filter(Boolean).slice(0,8),bi=Math.floor(bts),hue=(300+bts*8)%360;
+ const words=(cleanT(n&&n.t)||'VANTA MIAMI').split(/\s+/).filter(Boolean).slice(0,8),bi=Math.floor(bts),hue=(300+bts*8)%360;
  if(house){g.fillStyle='#111';g.fillRect(0,0,W_,H_);return}
  if(sec==='drop'){const inv=bi%2===0&&beat>.55;g.fillStyle=inv?'#fff':`hsl(${hue},100%,${8+beat*14}%)`;g.fillRect(0,0,W_,H_);
   for(let r=0;r<6;r++){g.strokeStyle=`hsla(${(hue+r*40)%360},100%,60%,${.6-r*.08})`;g.lineWidth=6;const rr=((bts%1)*120+r*40)%240;g.beginPath();g.arc(W_/2,H_/2,rr,0,6.283);g.stroke()}
-  const w=bi%4<2?words[Math.floor(bi/4)%words.length]:HYPE[Math.floor(bi/2)%HYPE.length];fit(g,w,130*(1+.12*beat),460);g.fillStyle=inv?'#07060b':'#fff';g.fillText(w,W_/2,H_/2)}
+  const ttl=cleanT(n&&n.t),w=!ttl||bi%16>=13?HYPE[Math.floor(bi/16)%HYPE.length]:ttl;fit(g,w,130*(1+.12*beat),470);g.fillStyle=inv?'#07060b':'#fff';g.fillText(w,W_/2,H_/2)}
  else if(sec==='build'){g.fillStyle='#000';g.fillRect(0,0,W_,H_);const rate=E>.75?4:E>.55?2:1,k=Math.floor(bts*rate),on=Math.exp(-((bts*rate)%1)*5);
   for(let x=0;x<64;x++)for(let y=0;y<24;y++){if((x+y+k)%(E>.75?2:4))continue;g.fillStyle=`hsl(${hue},100%,${10+on*35}%)`;g.fillRect(x*8,y*8,7,7)}
   const shown=words.slice(0,1+k%Math.max(1,words.length)).join(' ');fit(g,shown,84,470);g.fillStyle=`rgba(255,255,255,${.55+.45*on})`;g.fillText(shown,W_/2,H_/2-10);
@@ -1880,8 +1881,13 @@ const reset=()=>{if(stream.spc){try{stream.spc.destroy()}catch(e){}stream.spc=nu
 const loadSpotify=async uri=>{reset();sst.textContent='Loading Spotify…';if(!window.SpotifyIframeApiLoaded){window.SpotifyIframeApiLoaded=1;loadScript('https://open.spotify.com/embed/iframe-api/v1').catch(e=>sst.textContent=e.message)}
  const api=await spReady,el=document.createElement('div');pl.appendChild(el);stream.kind='spotify';
  api.createController(el,{uri,width:'100%',height:uri.includes(':track:')?152:352},c=>{stream.spc=c;sst.textContent='Press play in the player, then tap the beat 4 times on the kick. Sign in to Spotify in this browser for full songs (otherwise 30-second previews).';let lastUri='';
-  c.addListener('playback_update',e=>{const d=e&&e.data||{};if(d.playingURI&&d.playingURI!==lastUri){lastUri=d.playingURI;stream.set=false;spName(d.playingURI)}if(d.duration)stream.dur=d.duration/1000;sUpd((d.position||0)/1000,!d.isPaused&&!d.isBuffering)})})};
-const spName=async uri=>{stream.name='';try{const m=/^spotify:([a-z]+):(.+)$/.exec(uri);const r=await fetch(`https://open.spotify.com/oembed?url=https://open.spotify.com/${m[1]}/${m[2]}`);const j=await r.json();if(j&&typeof j.title==='string')stream.name=j.title.slice(0,60)}catch(e){}sShow()};
+  c.addListener('playback_update',e=>{const d=e&&e.data||{};if(d.playingURI&&d.playingURI!==lastUri){lastUri=d.playingURI;stream.uri=d.playingURI;stream.set=false;spName(d.playingURI)}if(d.duration)stream.dur=d.duration/1000;sUpd((d.position||0)/1000,!d.isPaused&&!d.isBuffering)})})};
+const spCache={};
+const jsonp=u=>new Promise((ok,no)=>{const cb='__vj'+Math.random().toString(36).slice(2),sc=document.createElement('script'),tm=setTimeout(()=>{cl();no(new Error('timeout'))},6000);const cl=()=>{clearTimeout(tm);delete window[cb];sc.remove()};window[cb]=d=>{cl();ok(d)};sc.src=u+(u.includes('?')?'&':'?')+'callback='+cb;sc.onerror=()=>{cl();no(new Error('jsonp'))};document.head.appendChild(sc)});
+const spName=async uri=>{const m=/^spotify:([a-z]+):([A-Za-z0-9]+)$/.exec(uri||'');if(!m)return;if(spCache[uri]){stream.name=spCache[uri];sShow();return}stream.name='';const url=`https://open.spotify.com/${m[1]}/${m[2]}`;let t='';
+ const tries=[async()=>(await (await fetch('https://open.spotify.com/oembed?url='+encodeURIComponent(url))).json()).title,async()=>(await jsonp('https://noembed.com/embed?url='+encodeURIComponent(url))).title,async()=>(await (await fetch('https://noembed.com/embed?url='+encodeURIComponent(url))).json()).title];
+ for(const f of tries){try{const v=await f();if(typeof v==='string'&&v.trim()){t=v.trim().slice(0,60);break}}catch(e){}}
+ if(t){spCache[uri]=t;if(stream.uri===uri){stream.name=t;stream.artist='';cheerUntil=performance.now()+2500}}sShow()};
 const loadSC=async url=>{reset();sst.textContent='Loading SoundCloud…';stream.kind='soundcloud';
  const f=document.createElement('iframe');f.allow='autoplay';f.height=166;f.src='https://w.soundcloud.com/player/?url='+encodeURIComponent(url)+'&color=%23ff2e88&auto_play=false&visual=false&show_comments=false';pl.appendChild(f);
  try{if(!window.SC)await loadScript('https://w.soundcloud.com/player/api.js')}catch(e){sst.textContent=e.message;return}
