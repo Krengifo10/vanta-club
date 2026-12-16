@@ -114,7 +114,7 @@ main h2{font-size:clamp(28px,5vw,40px);margin-bottom:18px}
       <div class="fl"><h3>Parking <span>two lots</span></h3><p>A <b>valet-only luxury lot</b> next to the club on black polished paving, with gold-lit bays, a gold gate and hedges. A separate <b>general lot</b> across the street for everyone else.</p></div>
       <div class="fl"><h3>Rooftop <span>level 3</span></h3><p>Open-air pool with a <b>Swim-up Bar</b>, cabanas, fire pits, string lights and the <b>Sky Bar</b> under a canopy.</p></div>
       <div class="fl"><h3>VIP floor <span>level 2</span></h3><p>A glass floor looking straight down on the dance floor, under a crystal chandelier. Ten bottle-service booths with sparklers, the <b>Champagne Bar</b> in front of a wall of 300 lit bottles, a 24 m aquarium wall, a private DJ booth, two glass skybox suites and a supercar on a turntable.</p></div>
-      <div class="fl"><h3>Main room <span>level 1</span></h3><p>A 60 × 64 m mega-hall packed wall to wall with about 1,500 people, densest at the stage barrier. LED dance floor, a kinetic chandelier of five gold rings that tilt, rise and fall with the music, moving-head beams, strobes and 18 lasers. The stage has a 30 m curved video wall, CO2 cannons, flame jets and a confetti blast on every drop. The DJ booth carries four players and a four-channel mixer with spinning jog wheels, live waveform screens and level meters. Balcony booths on both sides, the <b>Ice Bar</b> and the <b>Gold Bar</b>.</p></div>
+      <div class="fl"><h3>Main room <span>level 1</span></h3><p>A 60 × 64 m mega-hall packed wall to wall with about 1,500 people, densest at the stage barrier, with eight bottle-service tables along the sides of the floor. LED dance floor, a kinetic chandelier of five gold rings that tilt, rise and fall with the music, moving-head beams, strobes and 18 lasers. The stage has a 30 m curved video wall, CO2 cannons, flame jets and a confetti blast on every drop. The DJ booth carries four players and a four-channel mixer with spinning jog wheels, live waveform screens and level meters. Balcony booths on both sides, the <b>Ice Bar</b> and the <b>Gold Bar</b>.</p></div>
       <div class="fl"><h3>Underground <span>basement</span></h3><p>A low, red-lit techno room with its own stage and the round <b>Neon Bar</b> in the middle.</p></div>
     </section>
     <section>
@@ -1210,6 +1210,7 @@ const hemi=new THREE.HemisphereLight(0xffffff,0x202030,0);S.add(hemi);
 const glass=new THREE.MeshStandardMaterial({color:0x88ccff,transparent:true,opacity:.16,metalness:.9,roughness:.05,depthWrite:false});
 const gold=M(0xd4af37,{metalness:1,roughness:.22}),wall=M(0x14111d),dark=M(0x0e0c14,{metalness:.8,roughness:.2}),white=M(0xeeeeee,{roughness:.4});
 const PINK=0xff2e88,CYAN=0x2ee6ff;
+const glowTH=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient&&g.createRadialGradient(32,32,0,32,32,32);if(r){r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}return new THREE.CanvasTexture(c)})();
 
 // ===== building shell (cutaway: front and right sides open) =====
 const W=60,D=40,BF=-8,L2=18.5,L3=26.5;
@@ -1267,7 +1268,7 @@ for(const x of[-2.9,2.9]){bm(0,.55,.6,.5,M(0x111113,{roughness:.5}),x,1.5,-.25);
 for(const x of[-14,14]){box(1.6,1.3,1.2,M(0x0d0d10,{roughness:.6}),x,2.45,-38.4);box(1.4,4.2,1,M(0x0d0d10,{roughness:.6}),x*1.07,4.9,-39.5)}
 // gear on the desk
 const gear=new THREE.Group();gear.position.set(0,1.2,-.25);booth.add(gear);
-const scC=document.createElement('canvas');scC.width=256;scC.height=128;const scx=scC.getContext('2d'),scT=new THREE.CanvasTexture(scC);
+const scC=document.createElement('canvas');scC.width=512;scC.height=256;const scx=scC.getContext('2d'),scT=new THREE.CanvasTexture(scC);
 const bodyM=M(0x1b1b1e,{metalness:.5,roughness:.45}),plateM=M(0x26262b,{metalness:.75,roughness:.35}),darkM=M(0x0c0c0e,{roughness:.6});
 const jogInd=[],jogDisp=[],tempoCaps=[],chFaders=[];let xfCap;
 const knobL=[],padL=[],btnL=[],ledL=[];
@@ -1335,7 +1336,29 @@ for(let i=0;i<CN;i++){cPos[i*3+1]=-60;col.set([0xffd27a,PINK,0xffffff,CYAN][i%4]
 const cGeo=new THREE.BufferGeometry();cGeo.setAttribute('position',new THREE.BufferAttribute(cPos,3));cGeo.setAttribute('color',new THREE.BufferAttribute(cCol,3));
 const confetti=new THREE.Points(cGeo,new THREE.PointsMaterial({size:.22,vertexColors:true}));confetti.frustumCulled=false;S.add(confetti);
 const blastConfetti=()=>{for(let i=0;i<CN;i++){cPos[i*3]=-16+Math.random()*32;cPos[i*3+1]=15+Math.random()*3;cPos[i*3+2]=-34+Math.random()*46}};
-let co2T=0,prevSec='',cheerUntil=0,wasPlaying=false;
+let lastB8=0,co2T=0,prevSec='',cheerUntil=0,wasPlaying=false;
+// --- sold-out drop effects: cold-spark fountains, fireballs, falling streamers, white flash, floor shockwave ---
+const CSN=8,CSP=70,csPos=new Float32Array(CSN*CSP*3),csVel=new Float32Array(CSN*CSP*3),csLife=new Float32Array(CSN*CSP);
+for(let i=0;i<CSN*CSP;i++)csPos[i*3+1]=-80;
+const csGeo=new THREE.BufferGeometry();csGeo.setAttribute('position',new THREE.BufferAttribute(csPos,3));
+const csPts=new THREE.Points(csGeo,new THREE.PointsMaterial({color:0xffd890,size:.16,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));csPts.frustumCulled=false;S.add(csPts);
+const csX=[-14,-10,-6,-2,2,6,10,14];let csOn=0;
+const fireB=[-15,-9,9,15].map(x=>{const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTH,color:0xff7a1a,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false}));s.position.set(x,4,-37.5);S.add(s);return {s,t:9}});
+const STN=260,stI=new THREE.InstancedMesh(new THREE.PlaneGeometry(.07,1.3),new THREE.MeshBasicMaterial({color:0xffffff,side:THREE.DoubleSide}),STN),stD=[];
+for(let i=0;i<STN;i++){stD.push({x:0,y:-50,z:0,v:0,ph:Math.random()*6.28});stI.setColorAt(i,col.set([0xffd27a,0xffffff,PINK,0xffd27a][i%4]))}S.add(stI);
+const shootStreamers=()=>{stD.forEach(s=>{s.x=-16+Math.random()*32;s.z=-34+Math.random()*44;s.y=15+Math.random()*4;s.v=1.1+Math.random()*.8})};
+let flashT=0,waveT=99;
+const dropFX=big=>{csOn=big?3.2:1.6;fireB.forEach((f,i)=>{if(big||i%2===Math.floor(Math.random()*2))f.t=0});flashT=big?.5:.2;waveT=0;if(big)shootStreamers()};
+const fxTick=(dt,t,house)=>{
+ for(let f=0;f<CSN;f++)for(let k=0;k<CSP;k++){const i=f*CSP+k,j=i*3;csLife[i]-=dt;
+  if(csLife[i]<=0){if(csOn>0&&!house&&Math.random()<.5){csPos[j]=csX[f]+(Math.random()-.5)*.2;csPos[j+1]=1.85;csPos[j+2]=-36.8;csVel[j]=(Math.random()-.5)*1.2;csVel[j+1]=6+Math.random()*4;csVel[j+2]=(Math.random()-.5)*1.2;csLife[i]=.7+Math.random()*.6}else csPos[j+1]=-80;continue}
+  csVel[j+1]-=9.8*dt;csPos[j]+=csVel[j]*dt;csPos[j+1]+=csVel[j+1]*dt;csPos[j+2]+=csVel[j+2]*dt}
+ csGeo.attributes.position.needsUpdate=true;csOn-=dt;
+ fireB.forEach(f=>{f.t+=dt;const k=f.t<.9?f.t/.9:1;f.s.material.opacity=house?0:Math.max(0,1-k)*.95;const sc=1+k*7;f.s.scale.set(sc,sc*1.3,1);f.s.position.y=3+k*4});
+ for(let i=0;i<STN;i++){const s=stD[i];if(s.y>-1){s.y=Math.max(.02,s.y-s.v*dt);if(s.y<=.05)s.v=0;s.x+=Math.sin(t*2+s.ph)*dt*.5}
+  dum.position.set(s.x,s.y,s.z);dum.rotation.set(s.y>.1?Math.sin(t*3+s.ph)*.6:Math.PI/2,t*(s.y>.1?1.5:0)+s.ph,0);dum.scale.set(1,1,1);dum.updateMatrix();stI.setMatrixAt(i,dum.matrix)}stI.instanceMatrix.needsUpdate=true;
+ flashT=Math.max(0,flashT-dt);amb.intensity=.4+(house?0:flashT*7);waveT+=dt};
+
 // balconies, Ice Bar (left) and Gold Bar (right) + extension balconies
 for(const s of[-1,1]){
   const x=s*25,ice=s<0,tone=ice?CYAN:0xffb347;
@@ -1384,11 +1407,12 @@ const fish=new THREE.InstancedMesh(new THREE.ConeGeometry(.16,.55,6),new THREE.M
 // booths with sparkler bottles around the glass floor
 const sparks=[],vipB=[],booths=[],bp=[[-7,-8.4,0],[-1,-8.4,0],[5,-8.4,0],[-7,10.4,Math.PI],[-1,10.4,Math.PI],[5,10.4,Math.PI],[-12.4,-2,Math.PI/2],[-12.4,4,Math.PI/2],[12.4,-2,-Math.PI/2],[12.4,4,-Math.PI/2]];
 const vel=M(0x4a1470,{roughness:.85});
-for(const [x,z,r] of bp){const g=new THREE.Group();g.position.set(x,L2,z);g.rotation.y=r;S.add(g);
+for(const z of[-30,-23,-16,-9])bp.push([-18.4,z,Math.PI/2,0,1],[18.4,z,-Math.PI/2,0,1]);
+for(const [x,z,r,yy=L2,fl=0] of bp){const g=new THREE.Group();g.position.set(x,yy,z);g.rotation.y=r;S.add(g);
   const a=new THREE.Mesh(new THREE.BoxGeometry(3.6,.6,1.1),vel);a.position.set(0,.3,-.9);g.add(a);
   const b=new THREE.Mesh(new THREE.BoxGeometry(3.6,1.3,.35),vel);b.position.set(0,.65,-1.5);g.add(b);
   const t=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.75,16),gold);t.position.set(0,.38,.4);g.add(t);
-  const bt=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,.5,8),M(0x103020,{metalness:.5}));bt.position.set(0,1,.4);bt.visible=false;g.add(bt);vipB.push(bt);booths.push({x,z,r,until:0,busy:false,n:booths.length+1});
+  const bt=new THREE.Mesh(new THREE.CylinderGeometry(.08,.12,.5,8),M(0x103020,{metalness:.5}));bt.position.set(0,1,.4);bt.visible=false;g.add(bt);vipB.push(bt);booths.push({x,z,r,y:yy,fl,until:0,busy:false,n:booths.length+1});if(fl){const rp=new THREE.Mesh(new THREE.TorusGeometry(2.3,.05,6,40),E(0xffd27a,1.6));rp.rotation.x=Math.PI/2;rp.position.set(0,.06,-.2);g.add(rp)}
   const sp=new THREE.Mesh(new THREE.SphereGeometry(.14,8,6),new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,blending:THREE.AdditiveBlending,depthWrite:false}));sp.position.set(0,1.45,.4);sp.visible=false;g.add(sp);sparks.push(sp)}
 // crystal chandelier over the glass floor
 const chand=new THREE.Group();chand.position.set(0,L3-1.6,1);S.add(chand);
@@ -1552,7 +1576,7 @@ const st=new THREE.Mesh(new THREE.BoxGeometry(.6,.2,.12),gold);st.position.set(-
 const rotor=new THREE.Group();rotor.position.set(wx,29.1,0);S.add(rotor);for(const r of[0,Math.PI/2]){const bl=new THREE.Mesh(new THREE.BoxGeometry(10,.05,.35),M(0x222222));bl.rotation.y=r;rotor.add(bl)}
 
 
-const washes=[];const glowTH=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient&&g.createRadialGradient(32,32,0,32,32,32);if(r){r.addColorStop(0,'rgba(255,255,255,.9)');r.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}return new THREE.CanvasTexture(c)})();
+const washes=[];
 // ===== people: dancers, VIP guests, the line outside =====
 const glowT=(()=>{const c=document.createElement('canvas');c.width=c.height=64;const g=c.getContext('2d');const r=g.createRadialGradient&&g.createRadialGradient(32,32,0,32,32,32);if(r){r.addColorStop(0,'rgba(255,255,255,1)');r.addColorStop(.3,'rgba(255,240,190,.8)');r.addColorStop(1,'rgba(255,200,120,0)');g.fillStyle=r;g.fillRect(0,0,64,64)}return new THREE.CanvasTexture(c)})();
 
@@ -1566,7 +1590,7 @@ const sec_=[];for(const x of[-12,-6,0,6,12])sec_.push({x,z:-35.2,y:0,mode:'s',fa
 const haze=[];for(let i=0;i<26;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTH,color:[PINK,CYAN,0x8a5cff][i%3],transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false}));s.position.set(-14+Math.random()*28,5+Math.random()*9,-36+Math.random()*44);s.scale.set(16,9,1);S.add(s);haze.push({s,ph:Math.random()*6.28})}
 const ppl=[],OUT=[PINK,CYAN,0xffffff,0x111111,0x151515,0xd4af37,0x8a5cff,0xff6a00,0x39ff88,0xc0c0c8,0x1a1a2a,0xd01030],SKIN=[0x8d5524,0xc68642,0xe0ac69,0xf1c27d,0x5c3a21,0xffdbac];
 const addP=(n,x0,x1,z0,z1,y,mode,fx,fz,bias=1)=>{for(let i=0;i<n;i++){const x=x0+Math.random()*(x1-x0),z=z0+Math.pow(Math.random(),bias)*(z1-z0);ppl.push({x,y,z,ph:Math.random()*6.28,mv:Math.floor(Math.random()*4),face:fx==null?Math.random()*6.28:Math.atan2(fx-x,fz-z),mode,sc:.9+Math.random()*.2})}};
-addP(1500,-15.6,15.6,-35.3,13.5,0,'d',0,-40,1.35);addP(60,21.5,24,-41,-23,6.25,'d',0,-40);addP(60,-24,-21.5,-41,-23,6.25,'d',0,-40);ppl.push(...sec_);addP(80,-18,4,-12,10,BF,'d',-8,-16);addP(38,-9,9,-5,7,L2,'d',18,-16);addP(22,-20,-4,-13.6,-11,L2,'l',-12,-16);
+addP(1500,-15.6,15.6,-35.3,13.5,0,'d',0,-40,1.35);addP(60,21.5,24,-41,-23,6.25,'d',0,-40);addP(60,-24,-21.5,-41,-23,6.25,'d',0,-40);ppl.push(...sec_);addP(80,-18,4,-12,10,BF,'d',-8,-16);addP(90,-9.5,9.5,-5.5,7.5,L2,'d',18,-16);addP(55,-26,-15,-11,15,L2,'d',0,1);addP(35,14,20,-12,9,L2,'d',0,1);for(const [gx,gz] of[[-3.2,-40.2],[-4.1,-40.9],[-5,-40.1],[-5.9,-40.8],[-6.6,-39.9],[3.2,-40.2],[4.1,-40.9],[5,-40.1],[5.9,-40.8],[6.6,-39.9],[-1.2,-41.4],[1.2,-41.4],[0,-41.9]])ppl.push({x:gx+(Math.random()-.5)*.3,z:gz,y:1.8,mode:'d',face:Math.atan2(-gx*.3,20)+(Math.random()-.5)*.5,ph:Math.random()*6.28,mv:0,sc:.95+Math.random()*.1,gr:1});addP(22,-20,-4,-13.6,-11,L2,'l',-12,-16);
 addP(30,21.5,24,-14,14,6.25,'d',0,-40);addP(30,-24,-21.5,-14,14,6.25,'d',0,-40);addP(34,-16,20,6,16,L3,'d');addP(14,8,22,-11,-8.6,L3,'l',15,-13);
 ppl.push({x:-2.6,z:21.7,y:0,mode:'s',face:0,sc:1.3,col:0x050505},{x:2.6,z:21.7,y:0,mode:'s',face:0,sc:1.3,col:0x050505},{x:-31.7,z:0,y:F,mode:'s',face:Math.PI/2,sc:1,col:0xd4af37});
 // the line: from the door, along the club front, past the office wing, down to the street and along the sidewalk
@@ -1575,7 +1599,7 @@ for(let i=1;i<LP.length;i++){const d=Math.hypot(LP[i][0]-LP[i-1][0],LP[i][1]-LP[
 const along=s=>{for(let i=0;i<segL.length;i++){if(s<=segL[i]){const f=s/segL[i],a=LP[i],b=LP[i+1];return [a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(a[0]-b[0],a[1]-b[1])]}s-=segL[i]}const e=LP[LP.length-1];return [e[0],e[1],0]};
 const SP=.82;for(let i=0;i<Math.floor(LT/SP);i++)ppl.push({s:i*SP,j:(Math.random()-.5)*.7,mode:'q',y:0,ph:Math.random()*6.28,mv:Math.random()<.3?1:0,sc:.9+Math.random()*.2});
 // VIP booth guests: 4 per booth, lounging until their bottles arrive, then up and cheering
-booths.forEach((b,bi)=>{for(const lx of[-1.2,-.4,.4,1.2]){const [ox,oz]=rl(lx,-.25,b.r);ppl.push({x:b.x+ox,z:b.z+oz,y:L2,mode:'v',bi,face:b.r+(Math.random()-.5)*.6,ph:Math.random()*6.28,sc:.92+Math.random()*.14,k:Math.random()})}});
+booths.forEach((b,bi)=>{for(const [lx,lz] of[[-1.4,-.25],[-.7,-.3],[0,-.25],[.7,-.3],[1.4,-.25],[1.6,.9]]){const [ox,oz]=rl(lx,lz,b.r);ppl.push({x:b.x+ox,z:b.z+oz,y:b.y,mode:'v',bi,face:b.r+(Math.random()-.5)*.6,ph:Math.random()*6.28,sc:.92+Math.random()*.14,k:Math.random()})}});
 ppl.forEach(p=>{if(p.k==null)p.k=Math.random();p.dl=(Math.random()-.5)*.1;p.st=p.mode==='d'&&p.y===0?Math.max(0,Math.min(1,(13-p.z)/48)):.5});
 const NP=ppl.length,PH=[0x0d0d0d,0x2a1a10,0x3b2416,0x6b4423,0xd8b26a,0x1a1a1a,0x8a2a1a],PANTS=[0x111111,0x1c2a44,0x222222,0xe8e8e8,0x2b2b33,0x3a2a1a];
 const pB=new THREE.InstancedMesh(new THREE.CylinderGeometry(.2,.155,.62,9).translate(0,.31,0),M(0xffffff,{roughness:.55,metalness:.15}),NP),
@@ -1612,7 +1636,7 @@ label('Bottle girls',-6,L2+3.4,-12);
 
 // ===== bottle girls: a VIP table orders, two girls parade the sparkler bottles from the Champagne Bar to the table =====
 const toast=document.getElementById('toast'),DRINKS=['champagne','rosé champagne','vodka','tequila','a 3-litre champagne','cognac'];
-const girls=[];for(let i=0;i<6;i++){const g=new THREE.Group();S.add(g);const sk=M(SKIN[(i*2+1)%6]);
+const girls=[];for(let i=0;i<12;i++){const g=new THREE.Group();S.add(g);const sk=M(SKIN[(i*2+1)%6]);
  const legs=[-1,1].map(s=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.11,.8,.12).translate(0,-.4,0),sk);l.position.set(s*.09,.8,0);g.add(l);return l});
  const dr=new THREE.Mesh(new THREE.CylinderGeometry(.16,.27,.55,10).translate(0,.27,0),M(i%2?0x0a0a0a:0xd4af37,{metalness:.85,roughness:.25}));dr.position.y=.72;g.add(dr);
  const to=new THREE.Mesh(new THREE.CylinderGeometry(.17,.16,.38,10).translate(0,.19,0),M(i%2?0x0a0a0a:0xd4af37,{metalness:.85,roughness:.25}));to.position.y=1.24;g.add(to);
@@ -1627,16 +1651,16 @@ const girls=[];for(let i=0;i<6;i++){const g=new THREE.Group();S.add(g);const sk=
 let nextOrder=4;
 const order=now=>{const free=girls.filter(v=>v.st==='idle');if(free.length<2)return;const opts=booths.filter(b=>!b.busy);if(!opts.length)return;
  const b=opts[Math.floor(Math.random()*opts.length)];b.busy=true;const q=1+Math.floor(Math.random()*4),dk=DRINKS[Math.floor(Math.random()*DRINKS.length)];
- if(toast){toast.textContent=`VIP table ${b.n} ordered ${q} bottle${q>1?'s':''} of ${dk} · bottle girls on the way`;toast.style.opacity=1;clearTimeout(toast._t);toast._t=setTimeout(()=>toast.style.opacity=0,6000)}
+ if(toast){toast.textContent=`${b.fl?'Main floor table':'VIP table'} ${b.n} ordered ${q} bottle${q>1?'s':''} of ${dk} · bottle girls on the way`;toast.style.opacity=1;clearTimeout(toast._t);toast._t=setTimeout(()=>toast.style.opacity=0,6000)}
  const [tx,tz]=rl(0,1.5,b.r);free.slice(0,2).forEach((v,k)=>{const sd=k?.55:-.55,[px,pz]=rl(sd,0,b.r);v.st='go';v.t=0;v.b=b;v.side=sd;
-  v.from=[-11+k*1.2+Math.random()*2,L2,-14.6];v.to=[b.x+tx+px,L2,b.z+tz+pz];v.d=Math.hypot(v.to[0]-v.from[0],v.to[2]-v.from[2]);v.g.visible=true;v.bt.visible=v.sp.visible=true;v.sign.visible=k===0})};
-const girlsTick=(t,dt,now)=>{nextOrder-=dt;if(nextOrder<=0){order(now);nextOrder=7+Math.random()*8}
+  v.from=b.fl?[(b.x<0?-20.6:20.6)+k*.8*(b.x<0?1:-1),0,10]:[-11+k*1.2+Math.random()*2,L2,-14.6];v.to=[b.x+tx+px,b.y,b.z+tz+pz];v.d=Math.hypot(v.to[0]-v.from[0],v.to[2]-v.from[2]);v.g.visible=true;v.bt.visible=v.sp.visible=true;v.sign.visible=k===0})};
+const girlsTick=(t,dt,now)=>{nextOrder-=dt;if(nextOrder<=0){order(now);nextOrder=4+Math.random()*6}
  girls.forEach(v=>{if(v.st==='idle')return;v.t+=dt;let p=0,walking=true;
   if(v.st==='go'){p=Math.min(1,v.t*1.25/v.d);if(p>=1){v.st='serve';v.t=0;v.b.until=now+30000;vipB[v.b.n-1].visible=true;cheer[v.b.n-1]=now+6000}}
   else if(v.st==='serve'){p=1;walking=false;if(v.t>3.5){v.st='back';v.t=0;v.bt.visible=v.sp.visible=false}}
   else{p=Math.max(0,1-v.t*1.35/v.d);if(p<=0){v.st='idle';v.g.visible=false;v.b.busy=v.b.until>now}}
   const e=p,x=v.from[0]+(v.to[0]-v.from[0])*e,z=v.from[2]+(v.to[2]-v.from[2])*e,dir=v.st==='back'?-1:1;
-  v.g.position.set(x,L2+(walking?.03*Math.abs(Math.sin(t*9)):0),z);v.g.rotation.y=v.st==='serve'?v.b.r+Math.PI:Math.atan2((v.to[0]-v.from[0])*dir,(v.to[2]-v.from[2])*dir);
+  v.g.position.set(x,v.to[1]+(walking?.03*Math.abs(Math.sin(t*9)):0),z);v.g.rotation.y=v.st==='serve'?v.b.r+Math.PI:Math.atan2((v.to[0]-v.from[0])*dir,(v.to[2]-v.from[2])*dir);
   const sw=walking?Math.sin(t*9+v.side*3):0;v.legs[0].rotation.x=.45*sw;v.legs[1].rotation.x=-.45*sw;v.al.rotation.x=v.sign.visible?-1.2:.35*sw;
   v.ar.rotation.z=v.st==='serve'?-.15+.25*Math.sin(t*6):-.15;const k=.5+Math.random()*.6;v.sp.scale.set(k,k,1)});
  booths.forEach((b,i)=>{const on=b.until>now;sparks[i].visible=on&&b.until-now>14000;if(!on&&vipB[i].visible&&!b.busy)vipB[i].visible=false;if(!on&&b.busy&&girls.every(v=>v.b!==b||v.st==='idle'))b.busy=false})};
@@ -1745,7 +1769,7 @@ nbtn.addEventListener('click',()=>{if(live.on){liveNext();return}if(spOn)sbtn.cl
 
 // ===== your songs: play music files inside the club; the crowd listens to the real audio =====
 let dropUntil=0;const dbtn=document.getElementById('drp');
-dbtn.addEventListener('click',()=>{dropUntil=performance.now()+(tap.bpm?16*60000/tap.bpm:7000);co2T=2.6;blastConfetti();lastAct=performance.now()});
+dbtn.addEventListener('click',()=>{dropUntil=performance.now()+(tap.bpm?16*60000/tap.bpm:7000);co2T=2.6;blastConfetti();dropFX(true);cheerUntil=performance.now()+2500;lastAct=performance.now()});
 const obtn=document.getElementById('own'),pbtn=document.getElementById('pick'),fin=document.getElementById('fi');
 const live={on:false,el:null,an:null,fd:null,q:[],qi:-1,name:'',bts:0,E:.5,sec:'intro',kick:1,punch:0,bpm:0,
  bS:0,bL:0,eS:0,eL:0,hS:0,hP:0,bF:0,prevB:0,t:0,lastHit:-9,last:0,count:0,iv:.47,ivs:[],cand:'intro',candT:0,secT:0,warm:0};
@@ -1802,7 +1826,7 @@ const nowInfo=()=>{if(live.on&&live.el)return {t:live.name,a:'Your music',bpm:li
  if(spOn&&spTitle)return {t:spTitle,a:spArtist||'Spotify',bpm:tap.bpm||0,pos:(performance.now()-spSeen)/1000,dur:spDur,approx:true};
  if(mus.on&&mus.tr&&A)return {t:mus.tr.name,a:mus.tr.style,bpm:mus.tr.bpm,pos:A.currentTime-mus.t0,dur:SBARS*4*60/mus.tr.bpm};
  return null};
-const drawDeck=(bts,beat)=>{const n=nowInfo(),W_=256,H_=128;scx.fillStyle='#03060c';scx.fillRect(0,0,W_,H_);
+const drawDeck=(bts,beat)=>{scx.setTransform(2,0,0,2,0,0);const n=nowInfo(),W_=256,H_=128;scx.fillStyle='#03060c';scx.fillRect(0,0,W_,H_);
  const pr=n&&n.dur>0?Math.min(1,Math.max(0,n.pos/n.dur)):((bts/256)%1);
  for(let x=0;x<W_;x++){const ph=x*2.3+Math.floor(pr*900),a=(Math.abs(Math.sin(ph*.13))*.6+Math.abs(Math.sin(ph*.041))*.4)*(12+8*Math.sin(ph*.011));scx.fillStyle=x/W_<pr?'#ff9a2a':'#2a7dff';scx.fillRect(x,96-a/2,1,a)}
  scx.fillStyle='#fff';scx.fillRect(Math.floor(pr*W_),78,2,36);
@@ -1812,6 +1836,35 @@ const drawDeck=(bts,beat)=>{const n=nowInfo(),W_=256,H_=128;scx.fillStyle='#0306
  if(n){scx.font='600 13px Inter,sans-serif';scx.fillStyle='#fff';const r=n.dur>0?'-'+fmt(n.dur-n.pos):'';scx.fillText((n.approx?'~':'')+fmt(n.pos),150,52);scx.fillStyle='#ff9a2a';scx.fillText(r,200,52)}
  for(let k=0;k<4;k++){scx.fillStyle=Math.floor(bts)%4===k?'#ff2e88':'#2a2a3a';scx.fillRect(150+k*24,58,20,6)}
  scT.needsUpdate=true};
+
+// LED wall behind the DJ: the song's title hits word by word on the beat, hype words flash on drops, a spectrum dances along the bottom
+const fit=(g,txt,max,w)=>{g.font=`800 ${max}px Syne,sans-serif`;const m=(g.measureText(txt)||{}).width||txt.length*max*.6;if(m>w)g.font=`800 ${Math.floor(max*w/m)}px Syne,sans-serif`};
+const HYPE=['MIAMI','SOLD OUT','VANTA','HANDS UP','JUMP','LOUDER','ONE MORE TIME','LET\'S GO'];
+const drawLED=(t,bts,beat,E,sec)=>{const n=nowInfo(),W_=512,H_=192,g=lx;g.textAlign='center';g.textBaseline='middle';
+ const words=((n&&n.t)||'VANTA MIAMI').toUpperCase().split(/\s+/).filter(Boolean).slice(0,8),bi=Math.floor(bts),hue=(300+bts*8)%360;
+ if(house){g.fillStyle='#111';g.fillRect(0,0,W_,H_);return}
+ if(sec==='drop'){const inv=bi%2===0&&beat>.55;g.fillStyle=inv?'#fff':`hsl(${hue},100%,${8+beat*14}%)`;g.fillRect(0,0,W_,H_);
+  for(let r=0;r<6;r++){g.strokeStyle=`hsla(${(hue+r*40)%360},100%,60%,${.6-r*.08})`;g.lineWidth=6;const rr=((bts%1)*120+r*40)%240;g.beginPath();g.arc(W_/2,H_/2,rr,0,6.283);g.stroke()}
+  const w=bi%4<2?words[Math.floor(bi/4)%words.length]:HYPE[Math.floor(bi/2)%HYPE.length];fit(g,w,130*(1+.12*beat),460);g.fillStyle=inv?'#07060b':'#fff';g.fillText(w,W_/2,H_/2)}
+ else if(sec==='build'){g.fillStyle='#000';g.fillRect(0,0,W_,H_);const rate=E>.75?4:E>.55?2:1,k=Math.floor(bts*rate),on=Math.exp(-((bts*rate)%1)*5);
+  for(let x=0;x<64;x++)for(let y=0;y<24;y++){if((x+y+k)%(E>.75?2:4))continue;g.fillStyle=`hsl(${hue},100%,${10+on*35}%)`;g.fillRect(x*8,y*8,7,7)}
+  const shown=words.slice(0,1+k%Math.max(1,words.length)).join(' ');fit(g,shown,84,470);g.fillStyle=`rgba(255,255,255,${.55+.45*on})`;g.fillText(shown,W_/2,H_/2-10);
+  g.fillStyle='#fff';g.fillRect(56,H_-26,(W_-112)*Math.min(1,E),8)}
+ else{for(let x=0;x<64;x++)for(let y=0;y<24;y++){const v=Math.sin(x*.25+t*2)+Math.sin(y*.4-t*1.5)+Math.sin((x+y)*.15+t);g.fillStyle=`hsl(${(300+v*40+t*20)%360},100%,${18+v*10+beat*14}%)`;g.fillRect(x*8,y*8,7,7)}
+  const a=sec==='break'?(n&&n.a||'VANTA'):(Math.floor(t/5)%2&&n&&n.a?n.a:(n&&n.t)||'VANTA'),s=String(a).toUpperCase().slice(0,22);fit(g,s,72,470);g.fillStyle='rgba(255,255,255,.93)';g.fillText(s,W_/2,H_/2-8)}
+ // spectrum: real bands from your music file, otherwise driven by the beat
+ const fd=live.on&&live.fd?live.fd:null;for(let k=0;k<32;k++){const v=fd?fd[2+Math.floor(Math.pow(k/32,1.6)*300)]/255:(.25+.75*Math.abs(Math.sin(k*.7+bts*Math.PI*.5)))*(.3+.7*beat)*E;
+  const h=v*58;g.fillStyle=`hsla(${(hue+k*6)%360},100%,60%,.9)`;g.fillRect(8+k*15.6,H_-4-h,12,h)}
+ g.textAlign='start';g.textBaseline='alphabetic'};
+// a "now playing" banner hung on the front truss, readable from the floor
+const nbC=document.createElement('canvas');nbC.width=1024;nbC.height=96;const nbx=nbC.getContext('2d'),nbT=new THREE.CanvasTexture(nbC);
+{const m=new THREE.Mesh(new THREE.PlaneGeometry(22,2.06),new THREE.MeshBasicMaterial({map:nbT}));m.position.set(0,15.6,-29.7);S.add(m);box(22.3,2.3,.12,M(0x0a0a0e,{metalness:.6}),0,15.6,-29.82)}
+const drawBanner=(beat)=>{const n=nowInfo(),g=nbx;g.fillStyle='#05040a';g.fillRect(0,0,1024,96);g.fillStyle=beat>.6?'#ff2e88':'#2ee6ff';g.fillRect(0,0,10,96);
+ g.font='700 22px Inter,sans-serif';g.fillStyle='#ffd27a';g.fillText(n?'NOW PLAYING':'VANTA MIAMI · SOLD OUT',28,32);
+ g.font='800 40px Syne,sans-serif';g.fillStyle='#fff';g.fillText(n?`${n.t}`.slice(0,32):'TONIGHT',28,78);
+ if(n){g.textAlign='end';g.font='600 24px Inter,sans-serif';g.fillStyle='#9fb3c8';g.fillText(String(n.a||'').slice(0,28),996,32);g.fillStyle='#fff';g.fillText(`${n.bpm?n.bpm.toFixed(0)+' BPM · ':''}${n.approx?'~':''}${fmt(n.pos)}${n.dur>0?' / '+fmt(n.dur):''}`,996,78);g.textAlign='start';
+  if(n.dur>0){g.fillStyle='#2a2a3a';g.fillRect(0,90,1024,6);g.fillStyle='#ff2e88';g.fillRect(0,90,1024*Math.min(1,n.pos/n.dur),6)}}
+ nbT.needsUpdate=true};
 
 // ===== streaming: Spotify and SoundCloud players on the page; the crowd follows the player's position and your tapped tempo =====
 const sPause=()=>{try{if(stream.spc&&stream.playing)stream.spc.pause();if(stream.scw&&stream.playing)stream.scw.pause()}catch(e){}stream.on=false};
@@ -1856,7 +1909,7 @@ label('VIP floor',-14,25,10);label('Glass floor',0,20.6,1);label('Champagne Bar'
 label('Skybox suites',24,L2+7.4,0);label('Supercar',14,L2+3.6,13);label('Private DJ',18,L2+6,-17);
 label('Rooftop pool',-12,L3+3,4);label('Swim-up Bar',-20,L3+2.6,-2);label('Sky Bar',15,L3+6.2,-12);label('Cabanas',-24,L3+5,-11);
 label("Owner's office suite · $12M",-41,F+8.6,14);label('One-way window',-27,F+7.6,0);label('Private sky lounge',-41,U+6.4,12);label('Helipad',-41,33,0);label("Owner's garage",-41,6.6,10);
-label('Grand entrance',0,19.6,23);label('Valet roundabout',0,4,46);label('Luxury lot · valet only',53,8,0);label('General parking',20,6,86);label('Miami Beach',-40,4,-68);
+label('Grand entrance · SOLD OUT tonight',0,19.6,23);label('Valet roundabout',0,4,46);label('Luxury lot · valet only',53,8,0);label('General parking',20,6,86);label('Miami Beach',-40,4,-68);
 
 // ===== camera views =====
 const V={hero:[[110,70,140],[0,6,20]],entrance:[[0,8,64],[0,7,22]],office:[[-35,14,23],[-44,11,-4]],helipad:[[-18,40,28],[-41,27,0]],lux:[[80,18,36],[52,0,0]],park:[[20,38,132],[20,0,86]],under:[[26,-3.6,26],[2,-6.5,-4]],floor:[[3,2.2,10],[0,5,-38]],dj:[[0,3.95,-40.4],[0,2.6,0]],decks:[[.55,3.78,-38.05],[0,3.08,-38.88]],chand:[[20,4,12],[0,11,-14]],
@@ -1931,7 +1984,7 @@ const loop=ms=>{
   const idle=ms-lastAct>9000;ctl.autoRotate=tour&&idle&&!tgt;
   if(tour&&idle&&ms-tourT>11000){tourT=ms;go(TOUR[tourI++%TOUR.length],true)}
   // dance floor
-  for(let k=0;k<TX*TZ;k++){const a=(k/TZ|0)*2-15,b=(k%TZ)*2-34,d=Math.hypot(a,b+12);const v=house?.08:(.5+.5*Math.sin(d*.7-bts*Math.PI));tileI.setColorAt(k,col.setHSL((hues[(k+Math.floor(bts/4))%4]+d*.015)%1,1,(v*.45+beat*.15)*(.35+.65*E_)))}tileI.instanceColor.needsUpdate=true;
+  for(let k=0;k<TX*TZ;k++){const a=(k/TZ|0)*2-15,b=(k%TZ)*2-34,d=Math.hypot(a,b+12);const wv=Math.exp(-Math.pow(Math.hypot(a,b+35)-waveT*26,2)*.08)*Math.max(0,1-waveT*.6);const v=house?.08:(.5+.5*Math.sin(d*.7-bts*Math.PI));tileI.setColorAt(k,wv>.05&&!house?col.setHSL(.12,1,.5+.4*wv):col.setHSL((hues[(k+Math.floor(bts/4))%4]+d*.015)%1,1,(v*.45+beat*.15)*(.35+.65*E_)))}tileI.instanceColor.needsUpdate=true;
   // kinetic chandelier
   KR.forEach(R_=>{const i=R_.i;R_.g.rotation.x=(.12+.3*E_)*Math.sin(t*.45+i*.9);R_.g.rotation.z=(.1+.25*E_)*Math.cos(t*.37+i*1.3);R_.g.position.y=-(1+.8*i)*(.5+.5*Math.sin(t*.3+i*.7))*(.4+.6*E_)+(house?2:0);
    for(let k=0;k<R_.n;k++)R_.d.setColorAt(k,house?col.set(0xfff4e0):col.setHSL((.85+.15*Math.sin(k/R_.n*12.57+t*2+i))%1,1,.45+.35*beat*((k+i+Math.floor(bts*2))%3===0?1:.3)));R_.d.instanceColor.needsUpdate=true});
@@ -1945,13 +1998,15 @@ const loop=ms=>{
   tempoCaps.forEach((c,i)=>c.position.z=-.07+.03*Math.sin(i*1.7));chFaders.forEach((c,i)=>c.position.z=-.12+(i===1||i===2?.04:-.03)*(sec==='break'&&i===2?-.5:1));xfCap.position.x=.01*Math.sin(t*.2);
   for(let k=0;k<ledL.length;k++){const ch=k/10|0,lv=k%10,on=lv<Math.round((E_*.7+beat*.35)*(ch===1||ch===2?10:4)+Math.random()*1.5);ledI.setColorAt(k,col.set(ledL[k][3]).multiplyScalar(on?1:.12))}ledI.instanceColor.needsUpdate=true;
   for(let i=0;i<SPN;i++){const h=.08+.9*E_*(.25+.75*Math.abs(Math.sin(i*.55+bts*Math.PI*.5)))*(.55+.45*beat);dum.position.set(-3.49+i*.225,.04+h/2,.616);dum.rotation.set(0,0,0);dum.scale.set(1,h,1);dum.updateMatrix();spec.setMatrixAt(i,dum.matrix)}spec.instanceMatrix.needsUpdate=true;
-  if(fr%3===0)drawDeck(bts,beat);
+  if(fr%3===0){drawDeck(bts,beat);if(fr%6===0)drawBanner(beat)}
   // beams, strobes, lasers, pyro
   beams.forEach((b,i)=>{b.g.visible=!house;b.g.rotation.x=.55*Math.sin(t*.7+i*.5)*(.4+.6*E_);b.g.rotation.z=.6*Math.cos(t*.5+i*.9);b.c.material.color.setHSL((t*.05+i*.07)%1,.8,.5);b.c.material.opacity=.04+.08*E_+.05*beat});
   const sOn=!house&&((sec==='build'&&E_>.75&&Math.floor(t*14)%2===0)||(sec==='drop'&&beat>.8&&Math.floor(bts/4)%4===3));strobes.forEach(s=>s.material.color.setScalar(sOn?3:.12));
   lasers.forEach((l,i)=>{l.visible=!house&&E_>.75;l.rotation.x=.85+.4*Math.sin(t*1.1+i*.4);l.rotation.z=.7*Math.sin(t*.7+i*.35)*(sec==='drop'?1.2:.6)});
-  if(sec==='drop'&&prevSec!=='drop'){co2T=2.6;blastConfetti();cheerUntil=performance.now()+60000/((tap.bpm||126))*2}
+  if(sec==='drop'&&prevSec!=='drop'){co2T=2.6;blastConfetti();dropFX(true);cheerUntil=performance.now()+60000/((tap.bpm||126))*2}
   if(spOn&&tap.bpm&&Math.floor(bts)%64===0&&(bts%1)<.05&&co2T<=0){co2T=2;blastConfetti()}
+  {const b8=Math.floor(bts/8);if(sec==='drop'&&b8!==lastB8&&prevSec==='drop')dropFX(false);lastB8=b8}
+  fxTick(dt,t,house);
   prevSec=sec;co2T-=dt;
   co2.forEach((m,i)=>{m.visible=!house&&co2T>0;if(m.visible){const k=Math.min(1,(2.6-co2T)*4);m.scale.set(1+.3*Math.random(),k*(1+.15*Math.random()),1+.3*Math.random())}});
   const fl=!house&&sec==='drop'&&Math.floor(bts)%16>=14;flames.forEach((m,i)=>{m.visible=fl&&(i<2?Math.floor(bts)%2===0:Math.floor(bts)%2===1);m.scale.set(.6,.6+.5*beat,.6)});
@@ -1977,10 +2032,7 @@ const loop=ms=>{
   // rooftop
   water.material.color.setHSL(.53+.02*Math.sin(t*.8),.9,.42+.05*Math.sin(t*1.7));
   fires.forEach((f,i)=>{f.scale.set(1,.85+Math.random()*.35,1)});
-  if(fr%2===1||still){lx.fillStyle='#000';lx.fillRect(0,0,512,192);
-  for(let x=0;x<64;x++)for(let y=0;y<24;y++){const v=Math.sin(x*.25+t*2)+Math.sin(y*.4-t*1.5)+Math.sin((x+y)*.15+t);lx.fillStyle=`hsl(${(300+v*40+t*20)%360},100%,${house?10:22+v*12+beat*18}%)`;lx.fillRect(x*8,y*8,7,7)}
-  if(!house){lx.fillStyle='rgba(255,255,255,.92)';lx.font='800 70px Syne,sans-serif';lx.textAlign='center';const ni_=nowInfo(),lt_=(ni_&&Math.floor(t/6)%3===2&&ni_.a?ni_.a:ni_?ni_.t:'VANTA').slice(0,18).toUpperCase();lx.font=lt_.length>8?'800 50px Syne,sans-serif':'800 70px Syne,sans-serif';lx.fillText(lt_,256,116)}
-  ltex.needsUpdate=true}
+  if(fr%2===1||still){drawLED(t,bts,beat,E_,sec);ltex.needsUpdate=true}
   if(tgt){cam.position.lerp(tgt.p,.05);ctl.target.lerp(tgt.t,.05);if(cam.position.distanceTo(tgt.p)<.05)tgt=null}
   ctl.update();R.render(S,cam);
   if(!still)requestAnimationFrame(loop);
