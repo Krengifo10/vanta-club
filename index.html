@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VANTA Miami · live club</title>
-<meta name="claude:search" content="An interactive 3D cutaway rendering of a four-level luxury nightclub called Vanta: an underground techno room, a main hall with DJ stage, LED wall and light-up dance floor, a VIP floor with glass floor, aquarium, champagne wall, skybox suites and a car on a turntable, and a rooftop with pool and sky bar. Six themed bars, plus a separate food pavilion serving wings, mozzarella sticks and vapes. The main floor is packed with about 1,500 dancers, and bottle girls carry sparkler bottles to VIP tables when they order. Drag to orbit, pinch to zoom, jump between floors. It is set in Miami with palm trees, a beach and skyline, a grand red-carpet entrance with gold arch and fountains, a valet-only luxury car lot, a general parking lot, and an owner's wing with a private office suite and helipad. It plays shuffled original EDM tracks generated in the browser while a crowd dances to the beat, a long line waits outside, luxury cars pull up to valet and servers carry sparkler bottles to VIP tables. You can play your own song files and the crowd reacts to the real audio, or use Spotify mode to sync the crowd to the tempo of the song playing in Spotify. Below it sits an estimated budget.">
+<meta name="claude:search" content="An interactive 3D cutaway rendering of a four-level luxury nightclub called Vanta: an underground techno room, a main hall with DJ stage, LED wall and light-up dance floor, a VIP floor with glass floor, aquarium, champagne wall, skybox suites and a car on a turntable, and a rooftop with pool, sky bar and a glass-walled steakhouse. Six themed bars, plus a separate food pavilion serving wings, mozzarella sticks and vapes. The main floor is packed with about 1,500 dancers, and bottle girls carry sparkler bottles to VIP tables when they order. Drag to orbit, pinch to zoom, jump between floors. It is set in Miami with palm trees, a beach and skyline, a grand red-carpet entrance with gold arch and fountains, a valet-only luxury car lot, a general parking lot, and an owner's wing with a private office suite and helipad. It plays shuffled original EDM tracks generated in the browser while a crowd dances to the beat, a long line waits outside, luxury cars pull up to valet and servers carry sparkler bottles to VIP tables. You can play your own song files and the crowd reacts to the real audio, or use Spotify mode to sync the crowd to the tempo of the song playing in Spotify. Below it sits an estimated budget.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -57,6 +57,7 @@ button:focus-visible{outline:2px solid var(--sup);outline-offset:2px}
     <button data-v="vip" aria-pressed="false">VIP floor</button>
     <button data-v="tables" aria-pressed="false">VIP tables</button>
     <button data-v="food" aria-pressed="false">Food spot</button>
+    <button data-v="steak" aria-pressed="false">Steakhouse</button>
     <button data-v="champ" aria-pressed="false">Champagne bar</button>
     <button data-v="glass" aria-pressed="false">Glass floor</button>
     <button data-v="roof" aria-pressed="false">Rooftop</button>
@@ -115,7 +116,7 @@ main h2{font-size:clamp(28px,5vw,40px);margin-bottom:18px}
       <div class="fl"><h3>VANTA Bites <span>beach side</span></h3><p>A separate food pavilion behind the club, through the back door and down a short boardwalk. A full kitchen line serves <b>wings</b> (buffalo, lemon pepper, mango habanero), <b>mozzarella sticks</b> and loaded fries. A glowing glass case sells <b>vapes</b>, 21+ with ID. High-top tables face the beach.</p></div>
       <div class="fl"><h3>Arrival <span>street level</span></h3><p>A gold arch with the neon VANTA sign, a red carpet between velvet ropes, fountain pools on both sides, palm trees, sweeping searchlights and a valet roundabout with its own fountain.</p></div>
       <div class="fl"><h3>Parking <span>two lots</span></h3><p>A <b>valet-only luxury lot</b> next to the club on black polished paving, with gold-lit bays, a gold gate and hedges. A separate <b>general lot</b> across the street for everyone else.</p></div>
-      <div class="fl"><h3>Rooftop <span>level 3</span></h3><p>Open-air pool with a <b>Swim-up Bar</b>, cabanas, fire pits, string lights and the <b>Sky Bar</b> under a canopy.</p></div>
+      <div class="fl"><h3>Rooftop <span>level 3</span></h3><p><b>ONYX</b>, a glass-walled steakhouse on the east side of the roof: an open kitchen with a live-fire grill, a glowing dry-aging cabinet, a raw bar on ice, and white-tablecloth tables serving A5 Wagyu, a 45-day dry-aged tomahawk, filet mignon, lobster tail, Chilean sea bass and seafood towers. Open-air pool with a <b>Swim-up Bar</b>, cabanas, fire pits, string lights and the <b>Sky Bar</b> under a canopy.</p></div>
       <div class="fl"><h3>VIP floor <span>level 2</span></h3><p>A glass floor looking straight down on the dance floor, under a crystal chandelier. Ten bottle-service booths with sparklers, the <b>Champagne Bar</b> in front of a wall of 300 lit bottles, a 24 m aquarium wall, a private DJ booth, two glass skybox suites and a supercar on a turntable.</p></div>
       <div class="fl"><h3>Main room <span>level 1</span></h3><p>A 60 × 64 m mega-hall packed wall to wall with about 1,500 people, densest at the stage barrier, with eight bottle-service tables along the sides of the floor. LED dance floor, a kinetic chandelier of five gold rings that tilt, rise and fall with the music, moving-head beams, strobes and 18 lasers. The stage has a 30 m curved video wall, CO2 cannons, flame jets and a confetti blast on every drop. The DJ booth carries four players and a four-channel mixer with spinning jog wheels, live waveform screens and level meters. Balcony booths on both sides, the <b>Ice Bar</b> and the <b>Gold Bar</b>.</p></div>
       <div class="fl"><h3>Underground <span>basement</span></h3><p>A low, red-lit techno room with its own stage and the round <b>Neon Bar</b> in the middle.</p></div>
@@ -1187,7 +1188,7 @@ main h2{font-size:clamp(28px,5vw,40px);margin-bottom:18px}
 </script>
 <script>
 {
-const B=[["Land, building, 4-level structure & mega-hall extension",42],["Interiors, VIP floor & furniture",14.5],["VANTA Bites food pavilion",1.5],["Sound systems for 4 rooms",8],["Lighting, lasers, beams & strobes",7],["Kinetic ring chandelier",6],["LED walls & video",6],["6 bars, kitchen & back of house",6],["Grand entrance, fountains, valet drive & palms",5],["Luxury lot + general lot",3],["Stage effects: CO2, flames & confetti",1.5],["DJ booth & equipment",1],["HVAC, fire safety, security, elevators & pool",9],["Permits, liquor licence, legal & design",4],["Pre-opening staff, marketing & launch",3.5]];
+const B=[["Land, building, 4-level structure & mega-hall extension",40],["ONYX rooftop steakhouse",2],["Interiors, VIP floor & furniture",14.5],["VANTA Bites food pavilion",1.5],["Sound systems for 4 rooms",8],["Lighting, lasers, beams & strobes",7],["Kinetic ring chandelier",6],["LED walls & video",6],["6 bars, kitchen & back of house",6],["Grand entrance, fountains, valet drive & palms",5],["Luxury lot + general lot",3],["Stage effects: CO2, flames & confetti",1.5],["DJ booth & equipment",1],["HVAC, fire safety, security, elevators & pool",9],["Permits, liquor licence, legal & design",4],["Pre-opening staff, marketing & launch",3.5]];
 const B2=[["Office interiors, furniture & art",4],["Wing structure & private elevator",3.5],["Sky lounge, bar & wine wall",1.5],["Rooftop helipad",1.5],["Owner's garage & lobby",1],["Security, CCTV & tech",.5]];
 const rows=L=>L.map(([n,v])=>`<div class="row"><span>${n}</span><span>$${v}M</span><div class="bar"><i style="width:${v/42*100}%"></i></div></div>`).join('');
 document.getElementById('bud').innerHTML=rows(B);document.getElementById('set').innerHTML=[['Neon Tide','Progressive house',126],['Voltage Bloom','Big room',128],['Afterhours Signal','Techno',132],['Skyline Euphoria','Trance',138],['Glass Floor','Tech house',124],['Biscayne Nights','Melodic house',122]].map(([n,s,b])=>`<div class="row"><span><b style="color:var(--ink)">${n}</b> · ${s}</span><span>${b} BPM</span></div>`).join('');document.getElementById('bud2').innerHTML=rows(B2);
@@ -1463,6 +1464,42 @@ const sbs=[];for(let x=8;x<=22;x+=2)sbs.push([x,L3+.85,-11.6]);inst(new THREE.Cy
 box(W,1.1,.1,glass,0,L3+.55,D/2-.1);box(.1,1.1,D,glass,W/2-.1,L3+.55,0);box(W,1.1,.1,glass,0,L3+.55,-D/2+.3);box(.1,1.1,D,glass,-W/2+.3,L3+.55,0);
 const roofL=new THREE.PointLight(0xffb070,1.6,50,1.5);roofL.position.set(0,L3+6,0);S.add(roofL);
 
+let onyxGrill=null;
+// ===== ONYX: refined rooftop steakhouse (glass pavilion, east side of the roof) =====
+const OX=19,OZ=-1,STB=[[-5.5,-2.5],[-1.5,-2.5],[2.5,-2.5],[-5.5,1.5],[-1.5,1.5],[2.5,1.5],[6.2,-.5]];
+{const wood=M(0x2a1a12,{roughness:.55}),cloth=M(0xf4f1ea,{roughness:.8}),blk=M(0x0c0b0e,{metalness:.5,roughness:.3}),brass=M(0xb08a3e,{metalness:1,roughness:.3});
+ box(18,.12,12,wood,OX,L3+.06,OZ);box(18.4,.25,12.4,blk,OX,L3+4.3,OZ);
+ for(const [w,d,x,z] of[[18,.08,OX,OZ+6],[18,.08,OX,OZ-6],[.08,12,OX-9,OZ],[.08,12,OX+9,OZ]])box(w,4.2,d,glass,x,L3+2.15,z);
+ for(let x=-9;x<=9;x+=3)for(const z of[-6,6])box(.12,4.2,.12,brass,OX+x,L3+2.15,OZ+z);
+ // open kitchen with a live-fire grill along the back
+ box(12,1,1.2,M(0x3a3a40,{metalness:.8,roughness:.3}),OX-1,L3+.6,OZ-5.1);box(5,.1,1,M(0x111111),OX-3,L3+1.15,OZ-5.1);
+ const grill=box(4.6,.05,.8,E(0xff5a1a,1.6),OX-3,L3+1.22,OZ-5.1);box(12,1.2,.6,M(0x2a2a30,{metalness:.8}),OX-1,L3+3.4,OZ-5.6);
+ // dry-aging cabinet glowing behind glass
+ box(2.4,3,.8,M(0x0a0a0c,{metalness:.6}),OX+6.8,L3+1.6,OZ-5.3);box(2.1,2.6,.05,E(0xff7070,.5),OX+6.8,L3+1.65,OZ-4.88);
+ {const m=[];for(let i=0;i<8;i++)m.push([OX+6.1+(i%4)*.45,L3+.9+Math.floor(i/4)*1.2,OZ-5.1,0x7a1a1a]);inst(new THREE.BoxGeometry(.32,.5,.25),M(0xffffff,{roughness:.8}),m)}
+ // raw bar: crushed ice, oysters, shrimp, lobster
+ box(3,1,1,M(0xe8e8ec,{metalness:.6,roughness:.2}),OX+6.5,L3+.5,OZ+4.6);box(2.8,.08,.9,new THREE.MeshBasicMaterial({color:0xdff6ff}),OX+6.5,L3+1.04,OZ+4.6);
+ {const o=[];for(let i=0;i<18;i++)o.push([OX+5.3+(i%9)*.27,L3+1.1,OZ+4.35+Math.floor(i/9)*.4,i%3?0xd8d2c4:0xff8a6a]);inst(new THREE.SphereGeometry(.07,8,5),M(0xffffff,{roughness:.5}),o)}
+ // white-tablecloth tables: steak, lobster tail, wine, candles
+ const tb=[],cd=[],stk=[],lob=[],wine=[],ch=[];STB.forEach(([tx,tz])=>{tb.push([OX+tx,L3+.78,OZ+tz]);cd.push([OX+tx,L3+.95,OZ+tz]);
+  for(const s of[-1,1]){stk.push([OX+tx+s*.32,L3+.86,OZ+tz-.08]);lob.push([OX+tx+s*.32,L3+.86,OZ+tz+.14]);wine.push([OX+tx+s*.15,L3+1,OZ+tz+.28]);ch.push([OX+tx+s*.95,L3+.48,OZ+tz])}});
+ inst(new THREE.CylinderGeometry(.7,.7,.62,20),cloth,tb.map(p=>[p[0],p[1]-.31,p[2]]));
+ inst(new THREE.BoxGeometry(.18,.05,.12),M(0x4a2414,{roughness:.6}),stk);inst(new THREE.BoxGeometry(.16,.05,.07),M(0xff6a3a,{roughness:.5}),lob);
+ inst(new THREE.CylinderGeometry(.03,.015,.16,8),new THREE.MeshStandardMaterial({color:0x7a0a20,transparent:true,opacity:.8,metalness:.5,roughness:.1}),wine);
+ inst(new THREE.BoxGeometry(.5,.9,.5),M(0x1a1410,{roughness:.6}),ch);
+ inst(new THREE.SphereGeometry(.05,8,6),new THREE.MeshBasicMaterial({color:0xffd08a}),cd);
+ // pendant lights
+ {const p=[];for(let x=-6;x<=6;x+=4)for(const z of[-2,2])p.push([OX+x,L3+3.2,OZ+z]);inst(new THREE.SphereGeometry(.22,12,8),new THREE.MeshBasicMaterial({color:0xffcf8a}),p)}
+ const oL=new THREE.PointLight(0xffb878,1.6,22,1.5);oL.position.set(OX,L3+3.5,OZ);S.add(oL);onyxGrill=grill;
+ // sign + menu
+ {const c=document.createElement('canvas');c.width=1024;c.height=512;const g=c.getContext('2d');g.fillStyle='#0b0a0d';g.fillRect(0,0,1024,512);g.fillStyle='#d9b36a';g.font='800 84px Syne,sans-serif';g.fillText('ONYX',40,100);
+  g.font='500 26px Inter,sans-serif';g.fillStyle='#a49db5';g.fillText('Prime steaks & seafood · rooftop',40,140);
+  [['A5 Wagyu striploin','8 oz · Kagoshima','$185'],['Tomahawk for two','40 oz · dry-aged 45 days','$240'],['Filet mignon','10 oz · bone marrow butter','$78'],['Butter-poached lobster tail','Maine · drawn butter','$72'],['Chilean sea bass','miso glaze · bok choy','$58'],['Grand seafood tower','oysters · king crab · shrimp','$295']].forEach(([a,b,p],i)=>{const y=210+i*50;g.fillStyle='#fff';g.font='700 30px Inter,sans-serif';g.fillText(a,40,y);g.fillStyle='#8d8799';g.font='400 20px Inter,sans-serif';g.fillText(b,40,y+22);g.fillStyle='#d9b36a';g.font='700 30px Inter,sans-serif';g.textAlign='end';g.fillText(p,984,y);g.textAlign='start'});
+  const mb=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));mb.position.set(OX-6.5,L3+2.6,OZ+6.12);S.add(mb);
+  const s2=document.createElement('canvas');s2.width=512;s2.height=128;const q=s2.getContext('2d');q.fillStyle='#0b0a0d';q.fillRect(0,0,512,128);q.fillStyle='#d9b36a';q.font='800 86px Syne,sans-serif';q.textAlign='center';q.fillText('ONYX',256,98);
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(5,1.25),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(s2)}));sg.position.set(OX,L3+5.1,OZ+6.25);S.add(sg)}}
+label('ONYX rooftop steakhouse · steaks & seafood',OX,L3+6.6,OZ+4);
+
 // ===== MIAMI SITE =====
 const put=(im,i,x,y,z,ry,sx,sy,sz)=>{dum.rotation.order='XYZ';dum.position.set(x,y,z);dum.rotation.set(0,ry,0);dum.scale.set(sx,sy,sz);dum.updateMatrix();im.setMatrixAt(i,dum.matrix)};
 const rl=(lx,lz,r)=>[lx*Math.cos(r)+lz*Math.sin(r),-lx*Math.sin(r)+lz*Math.cos(r)];
@@ -1630,7 +1667,7 @@ const sec_=[];for(const x of[-12,-6,0,6,12])sec_.push({x,z:-35.2,y:0,mode:'s',fa
 const haze=[];for(let i=0;i<26;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTH,color:[PINK,CYAN,0x8a5cff][i%3],transparent:true,opacity:.07,blending:THREE.AdditiveBlending,depthWrite:false}));s.position.set(-14+Math.random()*28,5+Math.random()*9,-36+Math.random()*44);s.scale.set(16,9,1);S.add(s);haze.push({s,ph:Math.random()*6.28})}
 const ppl=[],OUT=[PINK,CYAN,0xffffff,0x111111,0x151515,0xd4af37,0x8a5cff,0xff6a00,0x39ff88,0xc0c0c8,0x1a1a2a,0xd01030],SKIN=[0x8d5524,0xc68642,0xe0ac69,0xf1c27d,0x5c3a21,0xffdbac];
 const addP=(n,x0,x1,z0,z1,y,mode,fx,fz,bias=1)=>{for(let i=0;i<n;i++){const x=x0+Math.random()*(x1-x0),z=z0+Math.pow(Math.random(),bias)*(z1-z0);ppl.push({x,y,z,ph:Math.random()*6.28,mv:Math.floor(Math.random()*4),face:fx==null?Math.random()*6.28:Math.atan2(fx-x,fz-z),mode,sc:.9+Math.random()*.2})}};
-addP(1500,-15.6,15.6,-35.3,13.5,0,'d',0,-40,1.35);addP(60,21.5,24,-41,-23,6.25,'d',0,-40);addP(60,-24,-21.5,-41,-23,6.25,'d',0,-40);ppl.push(...sec_);for(const [tx,tz] of[[-9,-2.5],[-5,-2.5],[-1,-2.5],[3,-2.5],[7,-2.5],[-7,-5],[-3,-5],[1,-5],[5,-5],[9,-5]])for(let k=0;k<3;k++){const a=k/3*6.283+Math.random();ppl.push({x:FX_+tx+Math.sin(a)*.75,z:FZ_+tz+Math.cos(a)*.75,y:0,mode:'l',face:a+Math.PI,ph:Math.random()*6.28,sc:.92+Math.random()*.14})}for(let k=0;k<9;k++)ppl.push({x:FX_-6+k*1.3,z:FZ_+.5-(k%2)*.4,y:0,mode:'l',face:0,ph:Math.random()*6.28,sc:.92+Math.random()*.14});for(const x of[-8,-4,0,4,7])ppl.push({x:FX_+x,z:FZ_+4.4,y:0,mode:'s',face:Math.PI,sc:1,col:0xf4f4f4});addP(80,-18,4,-12,10,BF,'d',-8,-16);addP(90,-9.5,9.5,-5.5,7.5,L2,'d',18,-16);addP(55,-26,-15,-11,15,L2,'d',0,1);addP(35,14,20,-12,9,L2,'d',0,1);for(const [gx,gz] of[[-7.4,-40.6],[-8.2,-39.6],[-8.9,-41.2],[-9.8,-40.2],[-10.6,-41],[-11.5,-39.8],[-12.4,-40.7],[7.4,-40.6],[8.2,-39.6],[8.9,-41.2],[9.8,-40.2],[10.6,-41],[11.5,-39.8],[12.4,-40.7],[-2.2,-42.2],[2.2,-42.2],[-3.6,-42.6],[3.6,-42.6],[-3.2,-40.2],[-4.1,-40.9],[-5,-40.1],[-5.9,-40.8],[-6.6,-39.9],[3.2,-40.2],[4.1,-40.9],[5,-40.1],[5.9,-40.8],[6.6,-39.9],[-1.2,-41.4],[1.2,-41.4],[0,-41.9]])ppl.push({x:gx+(Math.random()-.5)*.3,z:gz,y:1.8,mode:'d',face:Math.atan2(-gx*.3,20)+(Math.random()-.5)*.5,ph:Math.random()*6.28,mv:0,sc:.95+Math.random()*.1,gr:1});addP(22,-20,-4,-13.6,-11,L2,'l',-12,-16);
+addP(1500,-15.6,15.6,-35.3,13.5,0,'d',0,-40,1.35);addP(60,21.5,24,-41,-23,6.25,'d',0,-40);addP(60,-24,-21.5,-41,-23,6.25,'d',0,-40);ppl.push(...sec_);STB.forEach(([tx,tz])=>{for(const s of[-1,1])ppl.push({x:OX+tx+s*.95,z:OZ+tz,y:L3,mode:'l',seat:1,face:s>0?-Math.PI/2:Math.PI/2,ph:Math.random()*6.28,sc:.95+Math.random()*.1})});for(const x of[-5,-2,1])ppl.push({x:OX+x,z:OZ-4.2,y:L3,mode:'s',face:0,sc:1,col:0xf4f4f4});ppl.push({x:OX+5,z:OZ+5,y:L3,mode:'s',face:Math.PI,sc:1,col:0x111111});for(const [tx,tz] of[[-9,-2.5],[-5,-2.5],[-1,-2.5],[3,-2.5],[7,-2.5],[-7,-5],[-3,-5],[1,-5],[5,-5],[9,-5]])for(let k=0;k<3;k++){const a=k/3*6.283+Math.random();ppl.push({x:FX_+tx+Math.sin(a)*.75,z:FZ_+tz+Math.cos(a)*.75,y:0,mode:'l',face:a+Math.PI,ph:Math.random()*6.28,sc:.92+Math.random()*.14})}for(let k=0;k<9;k++)ppl.push({x:FX_-6+k*1.3,z:FZ_+.5-(k%2)*.4,y:0,mode:'l',face:0,ph:Math.random()*6.28,sc:.92+Math.random()*.14});for(const x of[-8,-4,0,4,7])ppl.push({x:FX_+x,z:FZ_+4.4,y:0,mode:'s',face:Math.PI,sc:1,col:0xf4f4f4});addP(80,-18,4,-12,10,BF,'d',-8,-16);addP(90,-9.5,9.5,-5.5,7.5,L2,'d',18,-16);addP(55,-26,-15,-11,15,L2,'d',0,1);addP(35,14,20,-12,9,L2,'d',0,1);for(const [gx,gz] of[[-7.4,-40.6],[-8.2,-39.6],[-8.9,-41.2],[-9.8,-40.2],[-10.6,-41],[-11.5,-39.8],[-12.4,-40.7],[7.4,-40.6],[8.2,-39.6],[8.9,-41.2],[9.8,-40.2],[10.6,-41],[11.5,-39.8],[12.4,-40.7],[-2.2,-42.2],[2.2,-42.2],[-3.6,-42.6],[3.6,-42.6],[-3.2,-40.2],[-4.1,-40.9],[-5,-40.1],[-5.9,-40.8],[-6.6,-39.9],[3.2,-40.2],[4.1,-40.9],[5,-40.1],[5.9,-40.8],[6.6,-39.9],[-1.2,-41.4],[1.2,-41.4],[0,-41.9]])ppl.push({x:gx+(Math.random()-.5)*.3,z:gz,y:1.8,mode:'d',face:Math.atan2(-gx*.3,20)+(Math.random()-.5)*.5,ph:Math.random()*6.28,mv:0,sc:.95+Math.random()*.1,gr:1});addP(22,-20,-4,-13.6,-11,L2,'l',-12,-16);
 addP(30,21.5,24,-14,14,6.25,'d',0,-40);addP(30,-24,-21.5,-14,14,6.25,'d',0,-40);addP(34,-16,20,6,16,L3,'d');addP(14,8,22,-11,-8.6,L3,'l',15,-13);
 ppl.push({x:-2.6,z:21.7,y:0,mode:'s',face:0,sc:1.3,col:0x050505},{x:2.6,z:21.7,y:0,mode:'s',face:0,sc:1.3,col:0x050505},{x:-31.7,z:0,y:F,mode:'s',face:Math.PI/2,sc:1,col:0xd4af37});
 // the line: from the door, along the club front, past the office wing, down to the street and along the sidewalk
@@ -1978,10 +2015,10 @@ label("Owner's office suite · $12M",-41,F+8.6,14);label('One-way window',-27,F+
 label('Grand entrance · SOLD OUT tonight',0,19.6,23);label('Valet roundabout',0,4,46);label('Luxury lot · valet only',53,8,0);label('General parking',20,6,86);label('Miami Beach',-40,4,-68);
 
 // ===== camera views =====
-const V={hero:[[110,70,140],[0,6,20]],entrance:[[0,8,64],[0,7,22]],office:[[-35,14,23],[-44,11,-4]],helipad:[[-18,40,28],[-41,27,0]],lux:[[80,18,36],[52,0,0]],park:[[20,38,132],[20,0,86]],under:[[26,-3.6,26],[2,-6.5,-4]],floor:[[3,2.2,10],[0,5,-38]],dj:[[0,3.95,-40.4],[0,2.6,0]],decks:[[0,3.62,-38.05],[0,3.02,-38.8]],tables:[[-1,L2+2.4,-4.6],[-1,L2+.7,-8.6]],food:[[FX_+3,3.6,FZ_-13],[FX_,2.4,FZ_+3]],chand:[[20,4,12],[0,11,-14]],
+const V={hero:[[110,70,140],[0,6,20]],entrance:[[0,8,64],[0,7,22]],office:[[-35,14,23],[-44,11,-4]],helipad:[[-18,40,28],[-41,27,0]],lux:[[80,18,36],[52,0,0]],park:[[20,38,132],[20,0,86]],under:[[26,-3.6,26],[2,-6.5,-4]],floor:[[3,2.2,10],[0,5,-38]],dj:[[0,3.95,-40.4],[0,2.6,0]],decks:[[0,3.62,-38.05],[0,3.02,-38.8]],tables:[[-1,L2+2.4,-4.6],[-1,L2+.7,-8.6]],food:[[FX_+3,3.6,FZ_-13],[FX_,2.4,FZ_+3]],steak:[[OX+2,L3+3.4,OZ+13],[OX-1,L3+1,OZ-2]],chand:[[20,4,12],[0,11,-14]],
 vip:[[30,24.5,26],[-4,20,-4]],champ:[[-6,21,-6],[-13,21,-19]],glass:[[0,24.4,13],[0,10,-2]],roof:[[42,44,40],[-4,27,-2]]};
 let tgt=null;
-let tour=true,lastAct=-1e9,tourT=0,tourI=0;const TOUR=['hero','floor','decks','tables','food','chand','dj','entrance','glass','vip','champ','roof','office','lux','under','helipad'];
+let tour=true,lastAct=-1e9,tourT=0,tourI=0;const TOUR=['hero','floor','decks','tables','food','steak','chand','dj','entrance','glass','vip','champ','roof','office','lux','under','helipad'];
 const go=(v,auto)=>{if(!auto)lastAct=performance.now();tgt={p:new THREE.Vector3(...V[v][0]),t:new THREE.Vector3(...V[v][1])};document.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
 cam.position.set(...V.hero[0]);ctl.target.set(...V.hero[1]);
 document.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.v)));
@@ -2018,7 +2055,7 @@ const loop=ms=>{
    if(p.mode==='v'){if((i+fr)&1)continue;const ch=cheer[p.bi]>now_,bo=booths[p.bi].until>now_;
     if(ch||cheerAll)pose(i,p.x,p.y+.12*Math.max(0,Math.sin(ph*Math.PI))*(ch?1:.5),p.z,p.face,p.sc,2.7+.25*Math.sin(t*5+p.ph),2.4+.6*bt,.05,0,.15*bt,.1*sw);
     else pose(i,p.x,p.y,p.z,p.face+.25*Math.sin(t*.3+p.ph),p.sc,bo?.2:.15,bo&&p.k>.5?2.2+.3*Math.sin(t*2+p.ph):(p.k>.6?1+.15*Math.sin(t+p.ph):.18),playing?.06*bt:0,0,playing?.1*bt:0,playing?.08*sw:0);continue}
-   if(p.mode==='l'){if((i+fr)&1)continue;pose(i,p.x,p.y,p.z,p.face+.2*Math.sin(t*.3+p.ph),p.sc,.15,.9+.1*Math.sin(t+p.ph),playing?.05*bt:0,0,playing?.12*bt:0,.06*sw);continue}
+   if(p.mode==='l'){if((i+fr)&1)continue;if(p.seat){pose(i,p.x,p.y,p.z,p.face,p.sc,.5+.1*Math.sin(t*.7+p.ph),.6+.35*Math.max(0,Math.sin(t*.5+p.ph)),.36,.12,.05*Math.sin(t*.9+p.ph),0);continue}pose(i,p.x,p.y,p.z,p.face+.2*Math.sin(t*.3+p.ph),p.sc,.15,.9+.1*Math.sin(t+p.ph),playing?.05*bt:0,0,playing?.12*bt:0,.06*sw);continue}
    if((i+fr)&1)continue;
    const en=E_*(.75+.35*p.st);let lA,rA,dip,hop=0,tl=.06+.08*p.st,nod=.18*bt*en,ro=0,x=p.x,z=p.z;
    if(!playing){dip=.04*bt;lA=.2+.1*sw;rA=p.k>.85?1.2:.2+.1*sw;nod=.07*bt;ro=.04*sw}
@@ -2098,7 +2135,7 @@ const loop=ms=>{
   if(fr%40===0){for(let i=0;i<12;i++)cctv.setColorAt(i,col.setHSL(.58,.25,.2+Math.random()*.25));cctv.instanceColor.needsUpdate=true}
   // rooftop
   water.material.color.setHSL(.53+.02*Math.sin(t*.8),.9,.42+.05*Math.sin(t*1.7));
-  fires.forEach((f,i)=>{f.scale.set(1,.85+Math.random()*.35,1)});
+  fires.forEach((f,i)=>{f.scale.set(1,.85+Math.random()*.35,1)});if(onyxGrill)onyxGrill.material.color.setRGB(1.4+.5*Math.random(),.3+.15*Math.random(),.08);
   if(fr%2===1||still){drawLED(t,bts,beat,E_,sec);ltex.needsUpdate=true}
   if(tgt){cam.position.lerp(tgt.p,.05);ctl.target.lerp(tgt.t,.05);if(cam.position.distanceTo(tgt.p)<.05)tgt=null}
   ctl.update();R.render(S,cam);
